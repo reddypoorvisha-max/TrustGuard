@@ -1,0 +1,152 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --background: #080f20;
+  --panel: #111d32;
+  --panel-soft: #17243b;
+  --border: #263650;
+  --text: #f8fafc;
+  --muted: #9aa9bd;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --green: #34d399;
+  --orange: #fb923c;
+  --red: #f87171;
+}
+
+body {
+  width: 390px;
+  min-height: 540px;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.popup { padding: 16px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.language-control {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.language-control select {
+  min-width: 104px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 7px;
+  background: var(--panel-soft);
+  color: var(--text);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--blue);
+}
+
+.brand-mark svg { width: 27px; fill: white; }
+.header h1 { margin: 0; font-size: 18px; }
+.header p { margin: 3px 0 0; color: #93c5fd; font-size: 12px; }
+
+.current-site,
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.current-site { padding: 12px; }
+.section-heading { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.scheme-badge { color: #93c5fd; }
+.current-url {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  color: #dbeafe;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.scan-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.scan-button:disabled { opacity: 0.65; cursor: wait; }
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  margin-left: 8px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-top-color: white;
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status-text { min-height: 18px; margin: 9px 2px; color: var(--muted); font-size: 12px; }
+.panel { margin-top: 10px; padding: 13px; }
+.panel h2 { margin: 4px 0 0; font-size: 20px; }
+.protection-panel h2 { margin: 0 0 8px; font-size: 16px; }
+.protection-status { margin: 5px 0; color: var(--muted); font-size: 12px; }
+.protection-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.protection-list { margin-top: 12px; }
+.protection-list h3 { margin: 0 0 5px; font-size: 11px; }
+.protection-list ul { max-height: 90px; overflow: auto; margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 10px; line-height: 1.45; }
+.protection-list a { color: #93c5fd; }
+.error-panel { border-color: rgba(248,113,113,.55); }
+.error-panel h2 { color: var(--red); }
+.error-panel p { margin: 7px 0 0; color: #fecaca; font-size: 12px; line-height: 1.45; }
+
+.result-head { display: flex; align-items: center; justify-content: space-between; }
+.label { margin: 0 0 3px; color: var(--muted); font-size: 11px; }
+.risk-level { margin: 0; }
+.risk-low { color: var(--green); }
+.risk-medium { color: var(--orange); }
+.risk-high { color: var(--red); }
+.risk-unknown { color: var(--muted); }
+
+.score-box {
+  min-width: 74px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  text-align: center;
+}
+.score-box strong { font-size: 18px; }
+.score-box span { color: var(--muted); font-size: 11px; }
+
+.result-section { margin-top: 13px; }
+.result-section h3 { margin: 0 0 7px; font-size: 12px; }
+.result-section ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 11px; line-height: 1.5; }
+.limitations { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+
+footer { margin-top: 12px; text-align: center; }
+footer a { color: #93c5fd; font-size: 12px; text-decoration: none; }
+footer p { margin: 7px 0 0; color: #718096; font-size: 9px; line-height: 1.35; }

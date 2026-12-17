@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="popupTitle">TrustGuard BrowseSafe</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4.5 5v5.8c0 5.2 3.2 9.1 7.5 11.2 4.3-2.1 7.5-6 7.5-11.2V5L12 2Zm0 4.2 4.2 1.7v2.9c0 3.3-1.7 6-4.2 7.7-2.5-1.7-4.2-4.4-4.2-7.7V7.9L12 6.2Z" /></svg>
+        </div>
+        <div>
+          <h1>TrustGuard</h1>
+          <p data-i18n="tagline">Browse Smart. Stay Safe.</p>
+        </div>
+        <label class="language-control">
+          <span data-i18n="language">Language</span>
+          <select id="languageSelector"></select>
+        </label>
+      </header>
+
+      <section class="current-site" aria-labelledby="current-site-title">
+        <div class="section-heading">
+          <span id="current-site-title" data-i18n="currentWebsite">Current website</span>
+          <span id="schemeBadge" class="scheme-badge" data-i18n="checking">Checking</span>
+        </div>
+        <p id="currentUrl" class="current-url" data-i18n="gettingTab">Getting current tab...</p>
+      </section>
+
+      <button id="scanButton" class="scan-button" type="button">
+        <span id="buttonLabel" data-i18n="scanCurrent">Scan Current Website</span>
+        <span id="spinner" class="spinner" hidden></span>
+      </button>
+
+      <p id="statusText" class="status-text" role="status" data-i18n="notScanned">Not scanned yet</p>
+
+      <section id="protectionPanel" class="panel protection-panel">
+        <h2 data-i18n="automaticProtection">Automatic protection</h2>
+        <p id="monitoringStatus" class="protection-status" data-i18n="extensionChecking">Checking extension status...</p>
+        <p id="verificationStatus" class="protection-status" data-i18n="threatVerificationUnavailable">Threat verification status unavailable</p>
+        <p id="lastAssessmentStatus" class="protection-status" data-i18n="latestAssessment">Latest background assessment</p>
+        <p id="ruleSyncStatus" class="protection-note"></p>
+        <div class="protection-list">
+          <h3 data-i18n="recentWarnings">Recent warnings</h3>
+          <p class="protection-note" data-i18n="recordedHistory">Recorded event history; timestamps show when each warning occurred.</p>
+          <ul id="recentWarnings"><li data-i18n="loadingEvents">Loading protection events...</li></ul>
+        </div>
+        <div class="protection-list">
+          <h3 data-i18n="exactHostRules">Current exact-host block rules</h3>
+          <ul id="blockedDomains"><li data-i18n="loadingRules">Loading block rules...</li></ul>
+        </div>
+        <p class="protection-note" data-i18n="navigationTiming">
+          New sites are assessed after navigation commits. Only fresh, previously synchronized rules can block before a request.
+        </p>
+      </section>
+
+      <section id="errorPanel" class="panel error-panel" hidden>
+        <h2 data-i18n="unableToScan">Unable to scan</h2>
+        <p id="errorMessage"></p>
+      </section>
+
+      <section id="resultPanel" class="panel" hidden>
+        <div class="result-head">
+          <div>
+            <p class="label" data-i18n="riskLevel">Risk level</p>
+            <h2 id="riskLevel" class="risk-level" data-i18n="unknown">Unknown</h2>
+          </div>
+          <div class="score-box">
+            <strong id="riskScore">0</strong>
+            <span>/100</span>
+          </div>
+        </div>
+
+        <div class="result-section">
+          <h3 data-i18n="detectedSigns">Detected warning signs</h3>
+          <ul id="reasonsList"></ul>
+        </div>
+
+        <div class="result-section">
+          <h3 data-i18n="safetyActions">Recommended safety actions</h3>
+          <ul id="actionsList">
+          <li data-i18n="doNotShare">Do not enter passwords or payment details on an unverified page.</li>
+          <li data-i18n="verifyDomain">Verify the domain carefully before continuing.</li>
+          <li data-i18n="secureChannel">Use a known secure channel if the website requests sensitive information.</li>
+          </ul>
+        </div>
+
+        <p id="limitationsText" class="limitations"></p>
+      </section>
+
+      <footer>
+        <a id="dashboardLink" href="http://localhost:5173/" target="_blank" rel="noopener noreferrer" data-i18n="openDashboard">
+          Open TrustGuard Dashboard
+        </a>
+        <p data-i18n="heuristicDisclaimer">Heuristic analysis may produce false positives or false negatives.</p>
+      </footer>
+    </main>
+    <script src="i18n.js"></script>
+    <script src="protection-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

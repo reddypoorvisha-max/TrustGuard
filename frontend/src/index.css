@@ -1,0 +1,64 @@
+
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, "Nirmala UI", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans", "Segoe UI", Arial, sans-serif;
+  color: #f4f7f5;
+  background: #050806;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --tg-black: #050806;
+  --tg-panel: #0b100d;
+  --tg-panel-soft: #101812;
+  --tg-border: #1b2b20;
+  --tg-green: #66f2a2;
+  --tg-green-bright: #8affb7;
+  --tg-green-dim: #2fb36a;
+  --tg-text: #f4f7f5;
+  --tg-muted: #98a69e;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--tg-black);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(45, 179, 106, 0.08), transparent 24rem),
+    var(--tg-black);
+  color: var(--tg-text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-color: var(--tg-green);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(102, 242, 162, 0.24);
+  color: #ffffff;
+}
